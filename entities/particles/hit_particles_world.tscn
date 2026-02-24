@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://hjlrc8yxg88"]
+
+[ext_resource type="Script" uid="uid://c030d7fwqubua" path="res://entities/particles/hit_particles.gd" id="1_bfwiq"]
+[ext_resource type="AudioStream" uid="uid://dyvn2x5q5du4s" path="res://sounds/ricochets/ricochets.tres" id="2_s0hh7"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_opryo"]
+direction = Vector3(0, 0, 0)
+initial_velocity_min = -25.0
+initial_velocity_max = 25.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opwag"]
+albedo_color = Color(0.35, 0.35, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ruftr"]
+material = SubResource("StandardMaterial3D_opwag")
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="GPUParticles3D" type="GPUParticles3D" unique_id=343338295]
+emitting = false
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_opryo")
+draw_pass_1 = SubResource("BoxMesh_ruftr")
+script = ExtResource("1_bfwiq")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=51350200]
+stream = ExtResource("2_s0hh7")
+volume_db = -9.0
+autoplay = true

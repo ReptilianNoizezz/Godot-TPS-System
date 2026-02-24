@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dyvn2x5q5du4s"]
+
+[ext_resource type="AudioStream" uid="uid://cwmfqncfmotjn" path="res://sounds/ricochets/ric1.wav" id="1_jc4lq"]
+[ext_resource type="AudioStream" uid="uid://7p0h2gtq13q1" path="res://sounds/ricochets/ric2.wav" id="2_vhotb"]
+[ext_resource type="AudioStream" uid="uid://bee7yxfwpu5ny" path="res://sounds/ricochets/ric3.wav" id="3_c62ij"]
+[ext_resource type="AudioStream" uid="uid://nublnid55mse" path="res://sounds/ricochets/ric4.wav" id="4_fnet5"]
+[ext_resource type="AudioStream" uid="uid://7l01wi3vqs50" path="res://sounds/ricochets/ric5.wav" id="5_l1rux"]
+
+[resource]
+streams_count = 5
+stream_0/stream = ExtResource("1_jc4lq")
+stream_1/stream = ExtResource("2_vhotb")
+stream_2/stream = ExtResource("3_c62ij")
+stream_3/stream = ExtResource("4_fnet5")
+stream_4/stream = ExtResource("5_l1rux")
