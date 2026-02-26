@@ -2,18 +2,33 @@
 
 [ext_resource type="Script" uid="uid://c0siqr4jqk8w6" path="res://components/gun_component.gd" id="1_uc2p4"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_74i8f"]
+albedo_color = Color(0.25, 0.25, 0.25, 1)
+metallic = 1.0
+roughness = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_iv45x"]
+size = Vector3(0.3, 0.3, 1.5)
+
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_jtdsk"]
 
 [node name="GunComponent" type="Node3D" unique_id=778174280]
 script = ExtResource("1_uc2p4")
 
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1638859241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+material_override = SubResource("StandardMaterial3D_74i8f")
+mesh = SubResource("BoxMesh_iv45x")
+
 [node name="GunRaycast" type="RayCast3D" parent="." unique_id=1736516601]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3000001)
 enabled = false
 target_position = Vector3(0, 0, -200)
 collision_mask = 3
 
 [node name="GunSound" type="AudioStreamPlayer3D" parent="." unique_id=2072696161]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3000001)
 stream = SubResource("AudioStreamPolyphonic_jtdsk")
 autoplay = true

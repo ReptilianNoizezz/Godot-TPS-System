@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://biwlbveue1e2l"]
+
+[ext_resource type="Script" uid="uid://bhklf611vfxce" path="res://components/player_camera.gd" id="1_vitbg"]
+
+[node name="PlayerCamera" type="Node3D" unique_id=1819359831]
+script = ExtResource("1_vitbg")
+
+[node name="CameraSpringArm" type="SpringArm3D" parent="." unique_id=963797539]
+transform = Transform3D(0.8660249, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, 0.8660249, 0, 2, 0)
+spring_length = 2.5
+
+[node name="Camera3D" type="Camera3D" parent="CameraSpringArm" unique_id=1404890904]
+transform = Transform3D(0.866026, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866026, 0, 0, 0)
+
+[node name="CameraRaycast" type="RayCast3D" parent="CameraSpringArm/Camera3D" unique_id=1625945]
+enabled = false
+target_position = Vector3(0, 0, -200)
+collision_mask = 3

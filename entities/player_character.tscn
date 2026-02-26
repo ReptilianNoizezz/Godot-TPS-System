@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://d3r4hnpkif5sj"]
+
+[ext_resource type="Script" uid="uid://cgmuwg33n6vcu" path="res://entities/character.gd" id="1_8c2o0"]
+[ext_resource type="ArrayMesh" uid="uid://bw60r5ihrbryo" path="res://entities/character_mesh.tres" id="2_fvqng"]
+[ext_resource type="PackedScene" uid="uid://das5ilkec77u" path="res://ui.tscn" id="2_pjt0s"]
+[ext_resource type="PackedScene" uid="uid://bn7yx7p30dpvc" path="res://components/health_component.tscn" id="2_wfnr8"]
+[ext_resource type="PackedScene" uid="uid://cs1db056thhyq" path="res://components/input_component.tscn" id="2_yf7i0"]
+[ext_resource type="PackedScene" uid="uid://bjkyk3sgg1bwg" path="res://components/velocity_component.tscn" id="3_2iq24"]
+[ext_resource type="PackedScene" uid="uid://gaxrgjvxf3ps" path="res://components/gun_component.tscn" id="3_px5sl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_66st7"]
+radius = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pjt0s"]
+albedo_color = Color(0, 0.25, 1, 1)
+
+[node name="PlayerCharacter" type="CharacterBody3D" unique_id=1805420866 node_paths=PackedStringArray("input_component", "velocity_component", "health_component", "gun_component")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_8c2o0")
+input_component = NodePath("InputComponent")
+velocity_component = NodePath("VelocityComponent")
+health_component = NodePath("HealthComponent")
+gun_component = NodePath("GunComponent")
+metadata/_custom_type_script = "uid://cgmuwg33n6vcu"
+
+[node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=1978186812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_66st7")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1956541015]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_pjt0s")
+mesh = ExtResource("2_fvqng")
+
+[node name="UI" parent="." unique_id=316421238 instance=ExtResource("2_pjt0s")]
+
+[node name="InputComponent" parent="." unique_id=2033727665 instance=ExtResource("2_yf7i0")]
+
+[node name="VelocityComponent" parent="." unique_id=1301767088 node_paths=PackedStringArray("_character") instance=ExtResource("3_2iq24")]
+jump_velocity = 6.0
+_character = NodePath("..")
+
+[node name="HealthComponent" parent="." unique_id=1317432351 instance=ExtResource("2_wfnr8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="GunComponent" parent="." unique_id=778174280 instance=ExtResource("3_px5sl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0)
+
+[connection signal="health_changed" from="HealthComponent" to="UI" method="set_health"]
+[connection signal="ready" from="HealthComponent" to="UI" method="_init_health_ui"]
+[connection signal="ammo_changed" from="GunComponent" to="UI" method="set_ammo"]
+[connection signal="ready" from="GunComponent" to="UI" method="_init_gun_ui"]

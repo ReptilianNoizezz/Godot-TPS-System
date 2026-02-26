@@ -3,12 +3,11 @@
 [ext_resource type="Script" uid="uid://c8h7elgnc37uu" path="res://components/health_component.gd" id="1_n21r7"]
 [ext_resource type="Texture2D" uid="uid://dc3d01y3c73wf" path="res://icon.svg" id="2_m02if"]
 
-[node name="HealthComponent" type="Node3D" unique_id=1317432351]
+[node name="HealthComponent" type="Node3D" unique_id=1163055314]
 script = ExtResource("1_n21r7")
 
 [node name="HealthSprite" type="Sprite3D" parent="." unique_id=1040651724]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 modulate = Color(0, 1, 0, 1)
 pixel_size = 0.005
 billboard = 1

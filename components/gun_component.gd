@@ -45,10 +45,13 @@ func has_ammo() -> bool:
 	return current_ammo > 0
 
 func fire_weapon() -> void:
+	if not can_fire(): return
+	
 	set_state(States.FIRING)
 	var raycast: RayCast3D = %GunRaycast
 	raycast.force_raycast_update()
 	if not raycast.is_colliding(): return
+	
 	var point: Vector3 = raycast.get_collision_point()
 	var collider: Node3D = raycast.get_collider()
 	var interval := create_tween().tween_interval(0.15)
@@ -57,6 +60,7 @@ func fire_weapon() -> void:
 		set_state(States.IDLE),
 		CONNECT_ONE_SHOT
 	)
+	
 	if not has_ammo():
 		_play_sound(_SND_EMPTY)
 		return
@@ -66,16 +70,19 @@ func fire_weapon() -> void:
 	if not is_instance_valid(collider):
 		printerr("Gun raycast returned no collider.")
 		return
-	var health_component := _get_node_health_component(collider)
-	if is_instance_valid(health_component):
+	
+	_handle_bullet_impact(point, collider)
+	current_ammo -= 1
+	_play_sound(_SND_SHOOT)
+
+func _handle_bullet_impact(point: Vector3, collider: Node3D) -> void:
+	if collider is Character:
 		var damage: int = randi_range(1, 5)
-		health_component._on_hit_by_bullet(damage)
-		print("damage: %s" % damage)
+		collider.hit_by_bullet.emit(damage)
+		print("damage: ", damage)
 		_spawn_particles(point, ParticleTypes.FLESH)
 	else:
 		_spawn_particles(point, ParticleTypes.WORLD)
-	current_ammo -= 1
-	_play_sound(_SND_SHOOT)
 
 func reload_weapon() -> void:
 	if is_in_state(States.RELOADING): return
@@ -99,12 +106,6 @@ func _reload_weapon_finish() -> void:
 	var timer := get_tree().create_timer(sound_length)
 	await timer.timeout
 
-func _get_raycast(to: Vector3) -> Dictionary:
-	const COLLISION_MASK: int = (1 + 2)
-	var from: Vector3 = global_position
-	var params := PhysicsRayQueryParameters3D.create(from, to, COLLISION_MASK)
-	return get_world_3d().direct_space_state.intersect_ray(params)
-
 func _play_sound(sound: AudioStream) -> void:
 	var playback: AudioStreamPlaybackPolyphonic = %GunSound.get_stream_playback()
 	playback.play_stream(sound)
@@ -118,8 +119,3 @@ func _spawn_particles(point: Vector3, type: ParticleTypes) -> void:
 			particles = _HIT_PARTICLES_FLESH.instantiate()
 	get_tree().current_scene.add_child(particles)
 	particles.global_position = point
-
-func _get_node_health_component(node: Node3D) -> HealthComponent:
-	for child in node.get_children():
-		if child is HealthComponent: return child
-	return
